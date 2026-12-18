@@ -1,0 +1,312 @@
+/* Smooth Skill Bar Animation */
+.skill-progress-bar {
+    transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smooth Page Transition */
+.page-view {
+    animation: fadeSlideIn 0.35s ease;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Form Error State */
+.form-input.input-error {
+    border-color: #f43f5e !important;
+    background-color: #fff1f2 !important;
+}
+
+.dark .form-input.input-error {
+    background-color: rgba(136, 19, 55, 0.25) !important;
+}
+
+/* ==========================================
+   Overlay กลางหน้าจอ (ใช้ร่วมกันทั้ง 2 Pop-up)
+   ========================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(235, 229, 223, 0.72);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.dark .modal-overlay {
+    background: rgba(15, 23, 42, 0.72);
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ==========================================
+   POP-UP 1: สไตล์ Are you sure?
+   ========================================== */
+.confirm-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 40px 36px 34px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    transform: scale(0.94);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .confirm-dialog {
+    background: #1e293b;
+}
+
+.modal-overlay.show .confirm-dialog {
+    transform: scale(1);
+}
+
+.confirm-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: #e6e1dc;
+    color: #5c5650;
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.confirm-close:hover {
+    background: #d8d1ca;
+    color: #1f2937;
+}
+
+.dark .confirm-close {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+.confirm-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 10px;
+}
+
+.dark .confirm-title {
+    color: #f8fafc;
+}
+
+.confirm-desc {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #4b5563;
+    margin: 0 0 26px;
+}
+
+.dark .confirm-desc {
+    color: #cbd5e1;
+}
+
+.confirm-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.confirm-btn {
+    min-width: 148px;
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.confirm-btn-cancel {
+    background: #ffffff;
+    color: #374151;
+    border: 1.5px solid #4b5563;
+}
+
+.confirm-btn-cancel:hover {
+    background: #f3f4f6;
+}
+
+.dark .confirm-btn-cancel {
+    background: transparent;
+    color: #e2e8f0;
+    border-color: #64748b;
+}
+
+.confirm-btn-submit {
+    background: #0e0d0d;
+    color: #dc9d1f;
+    border: 1.5px solid #0e0d0d;
+}
+
+.confirm-btn-submit:hover {
+    background: #0f0c0d;
+    border-color: #100b0c;
+}
+
+/* ==========================================
+   POP-UP 2: สไตล์ Your order is complete!
+   ========================================== */
+.success-dialog {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    transform: scale(0.94);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .success-dialog {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+.modal-overlay.show .success-dialog {
+    transform: scale(1);
+}
+
+.success-topbar {
+    height: 30px;
+    background: #1e1e1e;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 10px;
+}
+
+.success-close {
+    background: transparent;
+    border: none;
+    color: #d4d4d8;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.success-close:hover {
+    color: #ffffff;
+}
+
+.success-body {
+    padding: 36px 28px 34px;
+    text-align: center;
+}
+
+.success-confetti {
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 16px;
+}
+
+.success-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 8px;
+}
+
+.dark .success-title {
+    color: #f8fafc;
+}
+
+.success-desc {
+    font-size: 0.9rem;
+    color: #8b95a5;
+    margin: 0 0 26px;
+}
+
+.dark .success-desc {
+    color: #cbd5e1;
+}
+
+.success-btn {
+    min-width: 150px;
+    padding: 9px 26px;
+    border-radius: 9999px;
+    border: none;
+    background: #161c23;
+    color: #c7b315;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.success-btn:hover {
+    background: #171b1f;
+}
+
+/* Print / PDF A4 Layout Optimization */
+@media print {
+    @page {
+        size: A4;
+        margin: 10mm;
+    }
+    body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+    }
+    .no-print,
+    .modal-overlay {
+        display: none !important;
+    }
+    .cv-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+    }
+    .cv-layout {
+        display: grid !important;
+        grid-template-columns: 270px 1fr !important;
+    }
+    .sidebar-col {
+        background-color: #1E2631 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .gold-pill, .skill-progress-bar, .project-accent {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
